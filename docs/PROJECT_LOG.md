@@ -205,3 +205,29 @@ Compact blocks were breached about half as often, but still about a quarter of t
 
 - ⚠️ The goalkeeper and "behind" checks cover 8 of 20 matches, not all.
 - Note: `pypdf` was installed in `.venv` to read the specification PDF (not added to `requirements.txt`; the project code doesn't need it).
+
+---
+
+## Step 8 — Does the camera filter favour compact moments? (1 Dec)
+
+**Why:** the camera follows the ball, so a stretched block may lose players out of shot more often. Our 8-of-10 filter would then drop stretched moments more than compact ones and make blocks look tighter than they are.
+
+**How (`scripts/check_camera_bias.py`):** medium and low blocks separately. (1) Median shape of moments kept vs dropped, at cut-offs 7, 8 and 9. (2) Within kept moments, shape at 8, 9 and 10 defenders on camera. Caveat: dropped moments are partly measured from estimated positions.
+
+**Results (medians, all 20 matches):**
+
+| | Screen gap | Back–mid gap | Depth | Width |
+|---|---|---|---|---|
+| Medium block, all moments | 8.6 m | 9.8 m | 26.4 m | 36.9 m |
+| Medium block, kept (≥ 8) | 8.4 m | 9.6 m | 25.2 m | 37.1 m |
+| Medium block, kept, 8 → 9 → 10 on camera | 8.3 → 8.3 → 8.4 | 9.6 → 9.7 → 9.4 | 27.4 → 25.7 → 23.9 | 36.9 → 37.2 → 37.1 |
+| Low block, all moments | 4.9 m | 6.8 m | 24.9 m | 32.5 m |
+| Low block, kept (≥ 8) | 4.8 m | 6.7 m | 23.1 m | 32.2 m |
+| Low block, kept, 8 → 9 → 10 on camera | 4.9 → 4.7 → 4.9 | 7.1 → 6.9 → 6.2 | 29.1 → 25.1 → 19.5 | 31.9 → 31.9 → 32.8 |
+
+**What it means:**
+- ✅ **The gap measures are barely affected.** Filtering moves the median screen gap and back–mid gap by 0.1–0.2 m, and the screen gap is flat across 8, 9 and 10 on camera. Cut-offs of 7 or 9 give the same gaps to within 0.1–0.3 m. The space between the back line and the players in front of it is near the ball and well filmed.
+- ⚠️ **Depth (and so area) is strongly affected.** Kept medium blocks look 1.2 m shorter than all moments; kept low blocks 1.8 m shorter. Within kept low blocks, depth falls from 29.1 m (8 on camera) to 19.5 m (10). The players the camera loses are mostly at the *front* of the block (e.g. a striker left high), and when they're out of shot the block can only be counted as complete when it's short. Width is hardly affected.
+- So the filter does bias the sample towards compact moments, but through **depth**, not through the gaps between the back line and midfield.
+
+🟡 **Proposed (to agree with Aabheer):** build the Week 2 rule on the gap measures (as already planned), and don't use depth or area as a compactness measure for the rule, or only for the back and midfield lines.
