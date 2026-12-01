@@ -64,3 +64,20 @@ def player_positions(match_id: str, data_dir: Path = DATA_DIR) -> dict:
     e = load_events(match_id, data_dir)
     e = e[e.player_position.notna()]
     return e.groupby("player_id").player_position.agg(lambda s: s.mode().iat[0]).to_dict()
+
+
+CORRECTIONS_FILE = Path(__file__).with_name("back_line_corrections.csv")
+
+
+def back_line_players(match_id: str, data_dir: Path = DATA_DIR) -> set[int]:
+    """Player ids who count as back line in this match.
+
+    Starts from SkillCorner's one position per player per match (full-backs, wing-backs,
+    centre-backs), then applies hand-checked corrections from back_line_corrections.csv,
+    for players whose tracking shows they defended somewhere else (see scripts/check_back_line.py).
+    """
+    back = {p for p, pos in player_positions(match_id, data_dir).items() if pos in BACK_LINE_POSITIONS}
+    fixes = pd.read_csv(CORRECTIONS_FILE, dtype={"match_id": str})
+    for f in fixes[fixes.match_id == str(match_id)].itertuples():
+        (back.add if f.back_line else back.discard)(int(f.player_id))
+    return back

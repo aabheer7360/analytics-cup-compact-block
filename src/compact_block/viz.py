@@ -4,7 +4,7 @@ import numpy as np
 from mplsoccer import Pitch
 
 from .block import assign_lines, orient
-from .load import BACK_LINE_POSITIONS, player_positions
+from .load import back_line_players
 from .load import iter_tracking, load_meta, player_table
 
 DEF, ATT, LINE, INK = "#c0392b", "#2e6fb5", "#7f8c8d", "#2b2b2b"
@@ -19,9 +19,9 @@ def draw_block(ax, match_id, frame, attacking_side, defending_team_id, title=Non
 
     Pitch(pitch_type="skillcorner", pitch_length=meta["pitch_length"], pitch_width=meta["pitch_width"],
           line_color="#b0b4b8", pitch_color="white", linewidth=1).draw(ax=ax)
-    position = player_positions(match_id)
+    backs = back_line_players(match_id)
     pts = [(p["x"], p["y"], team_of.get(p["player_id"]), p["player_id"] in gks, p["is_detected"],
-            position.get(p["player_id"]) in BACK_LINE_POSITIONS)
+            p["player_id"] in backs)
            for p in fr["player_data"]]
     x, y = orient(np.array([p[0] for p in pts]), np.array([p[1] for p in pts]), attacking_side)
     is_def = np.array([p[2] == defending_team_id for p in pts])

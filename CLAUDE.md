@@ -32,12 +32,12 @@ From October notes, **recheck against the official rules** before relying on the
 
 | Week | Stage | Status |
 |---|---|---|
-| 1 (to 26 Nov) | Measure the block frame by frame from tracking | **Done** (code); walkthrough notebook not yet written |
+| 1 (to 26 Nov) | Measure the block frame by frame from tracking | **Done** (code, back-line check); notebook Parts 1–4 done, 5–7 to do. Running ~1 week late |
 | 2 (27 Nov – 3 Dec) | Spacing rule: block shape 1–2 s before breaches vs non-breach moments; find thresholds; test on held-out matches | Next |
 | 3 (4 – 10 Dec) | Name the patterns that break compact blocks (midfielder steps out, winger doesn't tuck in, back line drops); count per team | – |
 | 4 (11 – 18 Dec) | Coach report generator (one page per team, plain English, clip timestamps); README; video script | – |
 
-## Where things stand (20 Nov 2026)
+## Where things stand (1 Dec 2026)
 
 **Done**
 - Topic chosen (Idea A) after testing it against "dangerous runs left unused" (Idea B, dropped: SkillCorner already publishes those counts). Tests in `exploration/`.
@@ -45,9 +45,10 @@ From October notes, **recheck against the official rules** before relying on the
 - Docs: `docs/PROJECT_LOG.md`, `docs/DATA_REFERENCE.md`, README with folder layout.
 
 **Next steps, in order**
-0. **Commit the handover files** (`CLAUDE.md`, `docs/PROJECT_LOG.md` Step 4, the `scripts/download_data.py` Windows fix were copied in but not committed), then `git push origin main`.
-1. **Set up on this PC** (see below) and check `scripts/build_block_frames.py` reproduces 193,920 frames, 57% well observed.
-2. **Write `notebooks/01_measure_block.ipynb`**: a slow walkthrough of Week 1 for Aabheer (one match: load → pick block moments → rotate → filter by camera → find lines → measure → picture).
+0. ✅ Handover files committed and pushed (20 Nov).
+1. ✅ Set up on this PC; build reproduces 193,920 frames, 57% well observed, identical medians (pandas 3.1.1). Windows UTF-8 bug fixed.
+2. **`notebooks/01_measure_block.ipynb`**: Parts 1–4 written and reviewed (questions answered 1 Dec, see log Step 6). Parts 5–7 (find lines → measure → picture) to do, kept short; use `load.back_line_players()`.
+   - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
 3. **Go through the open decisions with him** (below) before Week 2.
 4. **Test the camera-filter bias** (⚠️ below) before using the filter in Week 2.
 5. Start Week 2.
@@ -55,13 +56,15 @@ From October notes, **recheck against the official rules** before relying on the
 **Open decisions (ask Aabheer)**
 - 🟡 Build the coaching rule on **`screen_gap`** (back line to the two deepest players in front of it; steady when a midfielder steps out) or **`back_mid_gap`** (back line to midfield line; familiar coaching language)?
 - 🟡 **Breach definition.** Currently: a player possession starting `inside_defensive_shape_start == True`, in channel `center` / `half_space_left` / `half_space_right`, in the `middle_third` or `attacking_third`. Is that right for coaches? Also confirm in SkillCorner's event spec how "defensive shape" is drawn.
-- 🟡 Keep the **8 of 10 defenders on camera** filter, or test 7 and 9 first?
+- ✅ Camera filter: keep **8 of 10**; in Week 2 check results at 7 and 9 (decided 1 Dec).
+- ✅ Block moments: medium + low only (decided 1 Dec).
 
 **Known risks**
 - ⚠️ The camera follows the ball, so stretched blocks lose players off camera more often; the filter may bias the sample toward compact moments. Compare shape distributions with and without the filter.
+- ⚠️ The filter also changes the **mix**: 74% of low-block moments are well observed vs 48% of medium-block (low ahead in 20/20 matches). Analyse medium and low blocks separately, never pooled.
 - ⚠️ Frames are not independent (5 per second from the same spell). Use phase or match as the unit; hold out whole matches for testing.
 - ⚠️ Team coverage is uneven: Auckland 7 matches, Newcastle 1.
-- ⚠️ Positions are one per player per match (most common in events); mid-match system changes are missed. Always three lines, so 4-1-4-1 shapes get squeezed. Width is set by the two widest players.
+- ⚠️ SkillCorner gives one position per player per match (no per-half data exists); switches without a substitution are missed. Checked against tracking: 9 of 948 player-halves flagged, 1 corrected (Payne), the rest left (≈9.8% of well-observed moments are in flagged team-halves). Always three lines, so 4-1-4-1 shapes get squeezed. Width is set by the two widest players.
 - ⚠️ The 26% → 50% breach pattern from topic selection is partly built in (a looser block has more space by definition) and mixed up with pitch location.
 
 ## Technical notes and pitfalls
@@ -70,7 +73,7 @@ From October notes, **recheck against the official rules** before relying on the
 - **Join events on `(match_id, event_id)`**; event IDs repeat across matches (a bug we hit).
 - **Boolean columns contain NaN.** Compare with `.eq(True)`; `any()` on object columns counts NaN as true (a bug we hit).
 - **Orientation:** each phase has `attacking_side`; `block.orient()` rotates tracking so attack is left to right and the defending goal is at +x. Event coordinates already follow this convention.
-- **Back line** = players whose usual position in that match (mode of `player_position` in events) is LB/RB/CB/LCB/RCB/LWB/RWB; the others are split by depth into midfield and front lines (`block.assign_lines`). Depth-only splitting mislabelled shifted blocks (a bug we fixed).
+- **Back line** = `load.back_line_players()`: players whose position in that match is LB/RB/CB/LCB/RCB/LWB/RWB, plus hand-checked fixes from `src/compact_block/back_line_corrections.csv`; the others are split by depth into midfield and front lines (`block.assign_lines`). Depth-only splitting mislabelled shifted blocks (a bug we fixed).
 - `is_detected` is per player per frame; hollow dots in our pictures = estimated positions.
 - Tracking line format starts `{"frame": N,`; `load.iter_tracking` uses this to skip unneeded frames quickly. One match builds in about 6 seconds.
 - Code needs **Python 3.10+** (uses `X | None` type hints).

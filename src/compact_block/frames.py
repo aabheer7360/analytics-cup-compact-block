@@ -4,7 +4,7 @@ import pandas as pd
 
 from .block import block_metrics, orient
 from .config import BLOCK_PHASES, FRAME_STEP
-from .load import BACK_LINE_POSITIONS, iter_tracking, load_meta, load_phases, player_positions, player_table
+from .load import back_line_players, iter_tracking, load_meta, load_phases, player_table
 
 
 def block_frames(match_id: str, step: int = FRAME_STEP) -> pd.DataFrame:
@@ -13,7 +13,7 @@ def block_frames(match_id: str, step: int = FRAME_STEP) -> pd.DataFrame:
     players = player_table(meta)
     team_of = dict(zip(players.player_id, players.team_id))
     gks = set(players.player_id[players.is_gk])
-    position = player_positions(match_id)
+    backs = back_line_players(match_id)
     team_ids = {meta["home_team"]["id"], meta["away_team"]["id"]}
 
     phases = load_phases(match_id)
@@ -44,6 +44,6 @@ def block_frames(match_id: str, step: int = FRAME_STEP) -> pd.DataFrame:
             attacking_team_id=attacking, n_defenders=len(d),
             n_detected=sum(bool(p["is_detected"]) for p in d),
             ball_x=float(bx[0]), ball_y=float(by[0]),
-            **block_metrics(x, y, np.array([position.get(p["player_id"]) in BACK_LINE_POSITIONS for p in d])),
+            **block_metrics(x, y, np.array([p["player_id"] in backs for p in d])),
         ))
     return pd.DataFrame(rows)

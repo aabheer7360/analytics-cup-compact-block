@@ -133,3 +133,49 @@ Compact blocks were breached about half as often, but still about a quarter of t
 **Reproduction check ✅:** downloaded all 20 matches (1.8 GB, every tracking file matched its checksum), rebuilt `block_frames.parquet` and got the same result as Step 3: **193,920 frames, 57% well observed**. The medians for both block types and the shares of each line structure also match exactly. So pandas 3 changes nothing here.
 
 - ⚠️ *Windows text-encoding bug (fixed).* On the 4th match the build crashed with `UnicodeDecodeError`. Windows opens text files as cp1252 by default instead of UTF-8, and a match file contains a character cp1252 can't read (probably an accented name). The check above was first run with `PYTHONUTF8=1` set as a workaround. Fix (agreed with Aabheer): `encoding="utf-8"` added to the two `open()` calls in `src/compact_block/load.py` and the two in `exploration/example_pictures.py`. Rebuilt without the workaround: same 193,920 frames, 57% well observed. Lesson: always pass `encoding="utf-8"` when opening data files.
+
+---
+
+## Step 5 — Walkthrough notebook, first half (23 Nov)
+
+**What:** `notebooks/01_measure_block.ipynb`, Parts 1–4, walks slowly through Week 1 on one match: **Brisbane Roar 0–1 Perth Glory (21 Dec 2024, match 1925299)**, following one spell, **phase 304** (Perth in possession, Brisbane in a medium block for 7.1 s, 8:50 into the second half). It calls the code in `src/compact_block/` and only adds small drawing helpers. Parts 5–7 (lines, measures, picture) come after Aabheer has reviewed this half.
+
+1. **Load the match:** the four files; each player's usual position and whether it counts as back line.
+2. **Pick the block moments:** 255 of the match's 483 phases are medium/low blocks (65% of out-of-possession time); 72 frames in phase 304 → 36 kept at 5 per second.
+3. **Turn the pitch:** the same frame drawn before and after rotating (attack always left to right).
+4. **Players off camera:** in this match, 53% of the 11,709 block moments are well observed (≥ 8 of 10).
+
+**New finding ⚠️ — the camera filter changes the mix of blocks.** Across all 20 matches, **74% of low-block moments are well observed but only 48% of medium-block moments**, and low blocks come out ahead in **all 20** matches. Our guess (not checked): a low block is packed near its goal and near the ball, so it fits in the shot; a medium block is spread over more pitch. Consequence: after filtering, low blocks are over-represented, so Week 2 must compare **medium with medium and low with low**, never pooled. This is separate from (and adds to) the existing worry that the filter favours compact moments *within* a block type.
+
+**Housekeeping:** the notebook text originally said "about a third" of phases are blocks before checking; the real share is 255 of 483 by count. The notebook now computes it instead.
+
+**Questions put to Aabheer** (end of the notebook): are SkillCorner's medium/low block labels the right moments; does "most common position in the match" work for A-League set-ups; is 8 of 10 the right camera bar.
+
+---
+
+## Step 6 — Aabheer's answers, and checking the back line against the tracking (1 Dec)
+
+**Answers to the notebook questions:**
+- ✅ **Block moments:** keep SkillCorner's `medium_block` + `low_block` only.
+- ✅ **Camera filter:** keep **8 of 10** as the main rule; in Week 2, check the spacing rule doesn't change much at 7 or 9.
+- **Back line:** Aabheer asked for positions **per half** instead of per match. Checking this showed it isn't possible from SkillCorner's labels: **in all 622 player-match records, each player has exactly one position** (events and match sheet alike). Substitutions were already handled (each sub has their own position, and the back line is built frame by frame from who is on the pitch). What we miss is a tactical switch without a substitution. Agreed instead: keep one position per match, and check it against where players actually stand.
+
+**The check (`scripts/check_back_line.py`):** in every well-observed block moment, rank the 10 outfield defenders by depth (1 = deepest). For each player-half with at least 100 moments (20 s), take the median rank and flag (a) a labelled back-liner usually ahead of the back line, or (b) a non-back-liner usually among the 3 deepest. Output: `outputs/back_line_check.csv`.
+
+**Result:** 948 player-halves checked, **9 flagged**, in 7 of 80 team-halves (9.8% of well-observed moments). Reviewed with Aabheer:
+
+| Case | Decision |
+|---|---|
+| T. Payne (Wellington, 1899585), RWB, usually **9th of 10** in both halves | **Corrected**: not back line in this match (he defends as a winger). In another match (1927964) he ranks 4th, so the fix is for this match only |
+| Mariners 2nd half (1953632): Doka (LW) 3rd, Roux (RWB) 6th | Left as is |
+| Melbourne City 2nd half (2010085): Trewin (DM) 3rd, Atkinson (RB) 5th; only 463 moments | Left as is |
+| H. Van Der Saag (Brisbane, 1874553), labelled RDM, 3rd | Left as is |
+| Sutton (Wellington 1927964, LWB, 6th in a back five); Kuzevski (Mariners 2006363, RB, 5th in a back four) | Left as is (borderline: wing-backs/full-backs sitting slightly high) |
+
+**How the correction works:** `src/compact_block/back_line_corrections.csv` lists hand-checked fixes (match, player, back line yes/no, reason). New function `load.back_line_players()` takes SkillCorner's positions and applies the file; `frames.py` and `viz.py` both use it. The check script deliberately still tests SkillCorner's raw labels.
+
+**Effect after rebuilding:** still 193,920 frames, 57% well observed. Only Wellington in 1899585 changed (3,463 rows). There, median back line 5 → 4 players, `screen_gap` 4.5 → 7.4 m, `back_mid_gap` 6.0 → 8.8 m: one mislabelled player made the block look much tighter than it was. League-wide medians move by 0.1 m (medium block: back–mid 9.5 → 9.6, screen 8.3 → 8.4; low block: 6.6 → 6.7, 4.7 → 4.8), so the Step 3 table is now very slightly out of date. Team range for medium-block screen gap is now **7.0 m (Melbourne Victory, Sydney FC) to 9.4 m (Central Coast)**; Wellington is no longer the tightest.
+
+- ⚠️ The remaining flagged cases (≈ 8% of well-observed moments in those team-halves) keep possibly wrong back lines. Known limitation.
+- ⚠️ The check thresholds (median rank, 100 moments) are judgement calls.
+- 🟡 Notebook Part 1 still shows raw SkillCorner labels; fine for its example match (no corrections), but Parts 5–7 should use `back_line_players()`.
