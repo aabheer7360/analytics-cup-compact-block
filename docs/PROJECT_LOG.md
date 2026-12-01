@@ -179,3 +179,29 @@ Compact blocks were breached about half as often, but still about a quarter of t
 - ⚠️ The remaining flagged cases (≈ 8% of well-observed moments in those team-halves) keep possibly wrong back lines. Known limitation.
 - ⚠️ The check thresholds (median rank, 100 moments) are judgement calls.
 - 🟡 Notebook Part 1 still shows raw SkillCorner labels; fine for its example match (no corrections), but Parts 5–7 should use `back_line_players()`.
+
+---
+
+## Step 7 — Settling the breach definition and the gap measure (1 Dec)
+
+**How SkillCorner draws the "defensive shape".** From their Dynamic Events CSV specification (linked in the open-data README): `inside_defensive_shape_start` is TRUE if the player is inside "the smallest convex polygon that contains all the players from the opponent team", i.e. a rubber band stretched around the defending team, at the start of the possession.
+
+**Checked against the tracking** (`exploration/check_defensive_shape.py`, first 8 matches, 5,187 player possessions in medium/low-block phases): we rebuilt the rubber band at the possession's start frame.
+- With the goalkeeper it matches SkillCorner's flag in **99.0%** of possessions, without in **99.4%**. In practice the goalkeeper makes no difference.
+- **0%** of possessions flagged "inside" started deeper than the last outfield defender. So "inside the shape" means **in front of the back line, among the defenders**. A ball played in behind the defence never counts as a breach under our definition.
+- 29.7% of these possessions start inside the shape (all channels and thirds).
+
+**Channels and thirds** (not given in metres in the spec; read off the event data, attack left to right, y positive = left):
+| Zone | Boundaries |
+|---|---|
+| Centre | \|y\| < 9.2 m (edges of the 6-yard box) |
+| Half-spaces | 9.2–20.2 m either side (to the edges of the penalty area) |
+| Wide | beyond 20.2 m |
+| Thirds | equal 35 m bands: defensive x < −17.5, middle −17.5 to 17.5, attacking > 17.5 |
+
+**Decisions (Aabheer):**
+- ✅ **Breach definition kept as is:** a player possession starting inside the defensive shape, in the centre or a half-space, in the middle or attacking third.
+- ✅ **Gap measure:** test both `screen_gap` and `back_mid_gap` in Week 2 and keep whichever separates breach from non-breach moments more clearly; explain it in coaching language either way.
+
+- ⚠️ The goalkeeper and "behind" checks cover 8 of 20 matches, not all.
+- Note: `pypdf` was installed in `.venv` to read the specification PDF (not added to `requirements.txt`; the project code doesn't need it).

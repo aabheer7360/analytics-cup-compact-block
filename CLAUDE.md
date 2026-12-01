@@ -49,13 +49,13 @@ From October notes, **recheck against the official rules** before relying on the
 1. ✅ Set up on this PC; build reproduces 193,920 frames, 57% well observed, identical medians (pandas 3.1.1). Windows UTF-8 bug fixed.
 2. **`notebooks/01_measure_block.ipynb`**: Parts 1–4 written and reviewed (questions answered 1 Dec, see log Step 6). Parts 5–7 (find lines → measure → picture) to do, kept short; use `load.back_line_players()`.
    - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
-3. **Go through the open decisions with him** (below) before Week 2.
+3. ✅ Open decisions settled (1 Dec, log Steps 6–7).
 4. **Test the camera-filter bias** (⚠️ below) before using the filter in Week 2.
 5. Start Week 2.
 
 **Open decisions (ask Aabheer)**
-- 🟡 Build the coaching rule on **`screen_gap`** (back line to the two deepest players in front of it; steady when a midfielder steps out) or **`back_mid_gap`** (back line to midfield line; familiar coaching language)?
-- 🟡 **Breach definition.** Currently: a player possession starting `inside_defensive_shape_start == True`, in channel `center` / `half_space_left` / `half_space_right`, in the `middle_third` or `attacking_third`. Is that right for coaches? Also confirm in SkillCorner's event spec how "defensive shape" is drawn.
+- ✅ Gap measure: test **both** `screen_gap` and `back_mid_gap` in Week 2; keep whichever separates breach from non-breach moments more clearly (decided 1 Dec).
+- ✅ **Breach definition** kept: player possession starting `inside_defensive_shape_start == True`, channel `center` / `half_space_left` / `half_space_right`, `middle_third` or `attacking_third`. SkillCorner's shape = convex hull of the whole defending team; checked against tracking it's always in front of the back line, never behind (log Step 7). Centre = |y| < 9.2 m, half-spaces to ±20.2 m, thirds = 35 m bands.
 - ✅ Camera filter: keep **8 of 10**; in Week 2 check results at 7 and 9 (decided 1 Dec).
 - ✅ Block moments: medium + low only (decided 1 Dec).
 
