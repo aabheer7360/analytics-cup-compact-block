@@ -37,7 +37,7 @@ From October notes, **recheck against the official rules** before relying on the
 | 3 (4 – 10 Dec) | Name the patterns that break compact blocks (midfielder steps out, winger doesn't tuck in, back line drops); count per team | – |
 | 4 (11 – 18 Dec) | Coach report generator (one page per team, plain English, clip timestamps); README; video script | – |
 
-## Where things stand (1 Dec 2026)
+## Where things stand (2 Dec 2026)
 
 **Done**
 - Topic chosen (Idea A) after testing it against "dangerous runs left unused" (Idea B, dropped: SkillCorner already publishes those counts). Tests in `exploration/`.
@@ -50,7 +50,7 @@ From October notes, **recheck against the official rules** before relying on the
 2. **`notebooks/01_measure_block.ipynb`**: Parts 1–4 written and reviewed (questions answered 1 Dec, see log Step 6). Parts 5–7 (find lines → measure → picture) to do, kept short; use `load.back_line_players()`.
    - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
 3. ✅ Open decisions settled (1 Dec, log Steps 6–7).
-4. **Test the camera-filter bias** (⚠️ below) before using the filter in Week 2.
+4. ✅ Camera-filter bias tested (log Step 8): gaps barely affected, depth/area strongly biased. Rule uses gaps only (decided 2 Dec).
 5. Start Week 2.
 
 **Open decisions (ask Aabheer)**
@@ -60,7 +60,7 @@ From October notes, **recheck against the official rules** before relying on the
 - ✅ Block moments: medium + low only (decided 1 Dec).
 
 **Known risks**
-- ⚠️ The camera follows the ball, so stretched blocks lose players off camera more often; the filter may bias the sample toward compact moments. Compare shape distributions with and without the filter.
+- ⚠️ Camera filter biases **depth and area** (front players lost off camera; kept blocks look 1–2 m shorter, and depth falls ~10 m from 8 to 10 on camera in low blocks). Gaps move ≤ 0.3 m. So: never use depth/area in the rule (log Step 8).
 - ⚠️ The filter also changes the **mix**: 74% of low-block moments are well observed vs 48% of medium-block (low ahead in 20/20 matches). Analyse medium and low blocks separately, never pooled.
 - ⚠️ Frames are not independent (5 per second from the same spell). Use phase or match as the unit; hold out whole matches for testing.
 - ⚠️ Team coverage is uneven: Auckland 7 matches, Newcastle 1.

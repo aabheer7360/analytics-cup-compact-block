@@ -230,4 +230,4 @@ Compact blocks were breached about half as often, but still about a quarter of t
 - ⚠️ **Depth (and so area) is strongly affected.** Kept medium blocks look 1.2 m shorter than all moments; kept low blocks 1.8 m shorter. Within kept low blocks, depth falls from 29.1 m (8 on camera) to 19.5 m (10). The players the camera loses are mostly at the *front* of the block (e.g. a striker left high), and when they're out of shot the block can only be counted as complete when it's short. Width is hardly affected.
 - So the filter does bias the sample towards compact moments, but through **depth**, not through the gaps between the back line and midfield.
 
-🟡 **Proposed (to agree with Aabheer):** build the Week 2 rule on the gap measures (as already planned), and don't use depth or area as a compactness measure for the rule, or only for the back and midfield lines.
+✅ **Decided (Aabheer, 2 Dec):** build the Week 2 rule on the gap measures only (`screen_gap`, `back_mid_gap`). Depth and area are reported as background, not used in the rule. The planned 7 / 9 cut-off test is largely answered here for the gaps (they move by ≤ 0.3 m).
