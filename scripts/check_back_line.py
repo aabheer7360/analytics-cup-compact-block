@@ -40,11 +40,13 @@ def depth_ranks(match_id: str) -> pd.DataFrame:
     for ph in phases.itertuples():
         defending = (team_ids - {ph.team_in_possession_id}).pop()
         for f in range(int(ph.frame_start), int(ph.frame_end) + 1, FRAME_STEP):
-            lookup[f] = (ph.attacking_side, defending)
+            lookup[f] = (ph.attacking_side, defending, ph.period)
 
     rows = []
     for fr in iter_tracking(match_id, set(lookup)):
-        side, defending = lookup[fr["frame"]]
+        side, defending, period = lookup[fr["frame"]]
+        if fr["period"] != period:          # phase runs across half-time (log Step 9)
+            continue
         d = [p for p in fr["player_data"]
              if team_of.get(p["player_id"]) == defending and p["player_id"] not in gks]
         if len(d) < 9 or sum(bool(p["is_detected"]) for p in d) < MIN_DETECTED_DEFENDERS:

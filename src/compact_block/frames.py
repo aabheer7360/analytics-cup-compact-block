@@ -25,11 +25,15 @@ def block_frames(match_id: str, step: int = FRAME_STEP) -> pd.DataFrame:
         defending = (team_ids - {ph.team_in_possession_id}).pop()
         for f in range(int(ph.frame_start), int(ph.frame_end) + 1, step):
             lookup[f] = (ph.index, ph.team_out_of_possession_phase_type, ph.attacking_side,
-                         ph.team_in_possession_id, defending)
+                         ph.team_in_possession_id, defending, ph.period)
 
     rows = []
     for fr in iter_tracking(match_id, set(lookup)):
-        phase_index, block, side, attacking, defending = lookup[fr["frame"]]
+        phase_index, block, side, attacking, defending, period = lookup[fr["frame"]]
+        # A few phases run across half-time; teams swap ends at the break, so frames from the
+        # other half would be turned the wrong way. Skip them (log Step 9).
+        if fr["period"] != period:
+            continue
         d = [p for p in fr["player_data"]
              if team_of.get(p["player_id"]) == defending and p["player_id"] not in gks]
         if len(d) < 9:                      # missing players: skip the frame

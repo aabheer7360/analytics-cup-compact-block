@@ -231,3 +231,20 @@ Compact blocks were breached about half as often, but still about a quarter of t
 - So the filter does bias the sample towards compact moments, but through **depth**, not through the gaps between the back line and midfield.
 
 ✅ **Decided (Aabheer, 2 Dec):** build the Week 2 rule on the gap measures only (`screen_gap`, `back_mid_gap`). Depth and area are reported as background, not used in the rule. The planned 7 / 9 cut-off test is largely answered here for the gaps (they move by ≤ 0.3 m).
+
+---
+
+## Step 9 — Walkthrough notebook finished, and a half-time bug (2–3 Dec)
+
+**Notebook** `notebooks/01_measure_block.ipynb` now has all seven parts. New:
+- **Part 5, find the lines.** The example frame comes out 4-2-4 (Shour and O'Shea screen the back four; Jelacic, Bérenguer and Zimarino level with the striker). Shows why the back line comes from positions: in a sample of 400 well-observed moments from this match, a depth-only split picks a different back line in about **60%**. Example drawn: frame 49710, where depth-only puts Shour (RDM) in the back line instead of Hingert (RB).
+- **Part 6, measure the shape.** The measures in coaching terms, and both gaps through the 7 seconds of phase 304. They're identical until about 5.5 s, when a midfielder steps out and they split.
+- **Part 7, picture and sanity check.** The example frame plus a *typically tight* and a *typically loose* moment (closest to the tightest and loosest 5% of screen gaps in this match's well-observed medium blocks). Part 1 now uses `load.back_line_players()`; Part 4 now states the Step 8 camera-bias result.
+
+**Bug found by Part 7 ⚠️ (fixed, agreed with Aabheer).** Part 7 first drew the single tightest and loosest moments. The "tightest" had a screen gap of **−22.2 m**: the block was drawn facing the wrong way. Cause: **17 block phases run across half-time** (e.g. match 1925299 phase 251 starts at frame 30239, the first half ends at 30240). Teams swap ends at the break, but the phase keeps its first-half `attacking_side`, so its second-half frames were turned the wrong way. Fix: `frames.py` (and `scripts/check_back_line.py`, which copies the same lookup) skip any frame not in the same half as its phase. Rebuild: **193,663 moments (257 removed, 163 of them well observed; 250 of the 257 had screen gaps below −10 m), still 57% well observed**; medians unchanged (medium block back–mid 9.6 m, screen 8.4 m; low block 6.7 m, 4.8 m). Lesson: look at the extremes once, because that's where errors show.
+
+**Other negative screen gaps (kept, agreed).** After the fix, 2.83% of well-observed moments still have a negative screen gap (the two deepest players in front of the back line are actually behind it). Small negatives (−5 to 0 m, ~2,900) look like a midfielder dropping level with or between the centre-backs. 188 moments are below −5 m, e.g. Brisbane vs Adelaide (1874553, frames 6917–6931) where the back line stands up to 7 m ahead of the midfield: real but unusual (back line stepping up while midfielders recover). Too few (0.17%) to matter for a rule; kept.
+
+**Found while checking Part 7 🟡.** Perth in 1925299: after R. Warland (LB) was replaced by J. Anasmo (LW) at frame 51240, the code sees only 3 back-liners (3-3-4). Tracking shows the four deepest are Lebib, Mrčela, Risdon, then Carluccio (RW, median rank 4) and Pennington (LM, 5): it looks like a **back three with the wingers dropping in as wing-backs**, holding a 1–0 lead. The code's back three matches that, but by our own rule labelled wing-backs count as back line and here they're labelled wingers. ~1,200 well-observed moments (~1%). Also shows a blind spot in `check_back_line.py`: it flags non-back-liners only if they're among the 3 deepest, so a sub playing as the 4th or 5th defender isn't flagged. To ask Aabheer; no change made.
+
+**Questions put to Aabheer** (end of notebook): 4-2-4 or 4-4-2 with wingers high? Frame 49710, is Shour dropping in or Hingert stepping out? Do "typically tight/loose" look right?

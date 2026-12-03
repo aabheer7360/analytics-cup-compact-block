@@ -32,22 +32,22 @@ From October notes, **recheck against the official rules** before relying on the
 
 | Week | Stage | Status |
 |---|---|---|
-| 1 (to 26 Nov) | Measure the block frame by frame from tracking | **Done** (code, back-line check); notebook Parts 1–4 done, 5–7 to do. Running ~1 week late |
+| 1 (to 26 Nov) | Measure the block frame by frame from tracking | **Done** (code, checks, notebook 01 all 7 parts). Running ~1 week late |
 | 2 (27 Nov – 3 Dec) | Spacing rule: block shape 1–2 s before breaches vs non-breach moments; find thresholds; test on held-out matches | Next |
 | 3 (4 – 10 Dec) | Name the patterns that break compact blocks (midfielder steps out, winger doesn't tuck in, back line drops); count per team | – |
 | 4 (11 – 18 Dec) | Coach report generator (one page per team, plain English, clip timestamps); README; video script | – |
 
-## Where things stand (2 Dec 2026)
+## Where things stand (3 Dec 2026)
 
 **Done**
 - Topic chosen (Idea A) after testing it against "dangerous runs left unused" (Idea B, dropped: SkillCorner already publishes those counts). Tests in `exploration/`.
-- Week 1 code: `src/compact_block/` measures the defending team's shape 5 times a second in every medium/low-block moment of all 20 matches → `outputs/cache/block_frames.parquet` (193,920 rows; 57% well observed).
+- Week 1 code: `src/compact_block/` measures the defending team's shape 5 times a second in every medium/low-block moment of all 20 matches → `outputs/cache/block_frames.parquet` (193,663 rows after the half-time fix; 57% well observed).
 - Docs: `docs/PROJECT_LOG.md`, `docs/DATA_REFERENCE.md`, README with folder layout.
 
 **Next steps, in order**
 0. ✅ Handover files committed and pushed (20 Nov).
 1. ✅ Set up on this PC; build reproduces 193,920 frames, 57% well observed, identical medians (pandas 3.1.1). Windows UTF-8 bug fixed.
-2. **`notebooks/01_measure_block.ipynb`**: Parts 1–4 written and reviewed (questions answered 1 Dec, see log Step 6). Parts 5–7 (find lines → measure → picture) to do, kept short; use `load.back_line_players()`.
+2. ✅ `notebooks/01_measure_block.ipynb` all 7 parts (3 Dec, log Step 9). Aabheer's answers to its 3 closing questions still to collect. Builder script lives only in the session scratchpad; edit the notebook directly from now on.
    - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
 3. ✅ Open decisions settled (1 Dec, log Steps 6–7).
 4. ✅ Camera-filter bias tested (log Step 8): gaps barely affected, depth/area strongly biased. Rule uses gaps only (decided 2 Dec).
@@ -58,6 +58,7 @@ From October notes, **recheck against the official rules** before relying on the
 - ✅ **Breach definition** kept: player possession starting `inside_defensive_shape_start == True`, channel `center` / `half_space_left` / `half_space_right`, `middle_third` or `attacking_third`. SkillCorner's shape = convex hull of the whole defending team; checked against tracking it's always in front of the back line, never behind (log Step 7). Centre = |y| < 9.2 m, half-spaces to ±20.2 m, thirds = 35 m bands.
 - ✅ Camera filter: keep **8 of 10**; in Week 2 check results at 7 and 9 (decided 1 Dec).
 - ✅ Block moments: medium + low only (decided 1 Dec).
+- 🟡 Perth 1925299 after frame 51240: back three with wingers as wing-backs, counted as 3-3-4 (~1% of moments). Treat wingers-as-wing-backs as back line? Also `check_back_line.py` misses subs playing as 4th/5th defender (log Step 9).
 
 **Known risks**
 - ⚠️ Camera filter biases **depth and area** (front players lost off camera; kept blocks look 1–2 m shorter, and depth falls ~10 m from 8 to 10 on camera in low blocks). Gaps move ≤ 0.3 m. So: never use depth/area in the rule (log Step 8).
@@ -72,6 +73,7 @@ From October notes, **recheck against the official rules** before relying on the
 - **Data:** `python scripts/download_data.py` puts SkillCorner open data (commit `4340d27`, 20 A-League 2024/25 matches, ~1.9 GB) in `data/matches/`. Tracking files are Git LFS objects fetched from `media.githubusercontent.com` and checked against their SHA-256. `data/` is git-ignored. Path override: `SKILLCORNER_DATA` environment variable.
 - **Join events on `(match_id, event_id)`**; event IDs repeat across matches (a bug we hit).
 - **Boolean columns contain NaN.** Compare with `.eq(True)`; `any()` on object columns counts NaN as true (a bug we hit).
+- **Half-time:** 17 block phases run across half-time; `frames.py` skips frames not in the phase's own half, or they'd be turned the wrong way (a bug we hit).
 - **Orientation:** each phase has `attacking_side`; `block.orient()` rotates tracking so attack is left to right and the defending goal is at +x. Event coordinates already follow this convention.
 - **Back line** = `load.back_line_players()`: players whose position in that match is LB/RB/CB/LCB/RCB/LWB/RWB, plus hand-checked fixes from `src/compact_block/back_line_corrections.csv`; the others are split by depth into midfield and front lines (`block.assign_lines`). Depth-only splitting mislabelled shifted blocks (a bug we fixed).
 - `is_detected` is per player per frame; hollow dots in our pictures = estimated positions.
