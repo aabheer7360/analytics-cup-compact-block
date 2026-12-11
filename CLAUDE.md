@@ -24,9 +24,18 @@ Read this first, then `docs/PROJECT_LOG.md` (full step-by-step history) and `doc
 
 ## Competition facts
 
-Verified 19 Nov 2026: **deadline 18 Dec 2026**; **only SkillCorner open data may be used**.
+**Checked against the official 2.0 page on 11 Dec 2026** (pysport.org/analytics-cup/editions/analytics-cup2, sections Dates, Competition, Rules, FAQ; log Step 12). The older page pysport.org/analytics-cup/rules is for edition 1.0 and does not apply.
 
-From October notes, **recheck against the official rules** before relying on them: individual or pair entry; public openly licensed repo without the data; README max 1,000 words and max two figures/tables combined; max 1-minute YouTube pitch voiced by the participant; five judging criteria at 20% each (relevance, methodology, originality, communication, open-source potential); Paris final 17 Feb 2027, in person, travel not reimbursed. Also still to check: any rule on AI-assisted code, and whether a specific submission template or notebook is required.
+- **Deadline 18 Dec 2026**; submit at submissions.analytics-cup.org. Signups are **closed**: only registered participants can submit. Individual or pair. Europe region final: **Paris, 17 Feb 2027**, in person, travel not reimbursed (each of 6 finalists gets €500). Finalists announced 8 Jan 2027.
+- **Theme (optional):** "Football: Defensive Positioning" (team shape, spacing, pressure, **compactness**, …). Our project fits it. No fixed tracks or templates in 2.0.
+- **Data:** only the SkillCorner data provided for the event (github.com/SkillCorner/opendata = what we use) and/or prior Analytics Cups. Any other data = immediate disqualification.
+- **Submission = three things:**
+  1. **YouTube video, max 3 minutes** (not 1), presented and voiced by the participant: what, why, how, implications and open-source potential.
+  2. **Public GitHub repo**, everything except the data, open-source licence, **must include a `LICENSE.md` file**, must **work out of the box** (not running = disqualification).
+  3. **README.md ≤ 1,000 words, ≤ 2 figures/tables in total**, in the participant's own words, aligned with the video, with instructions to reproduce in a clean environment.
+- No proprietary software (no Excel/Tableau/PowerBI). Pre-existing libraries fine if licensed and disclosed. Substantial new work made for the Cup.
+- **Judging, 20% each:** relevance, methodology, originality, communication, open-source potential.
+- No rule found on AI-assisted code or writing; README must be in the participant's own words.
 
 ## Plan (about 6 hours a week)
 
@@ -51,7 +60,7 @@ From October notes, **recheck against the official rules** before relying on the
    - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
 3. ✅ Open decisions settled (1 Dec, log Steps 6–7).
 4. ✅ Camera-filter bias tested (log Step 8): gaps barely affected, depth/area strongly biased. Rule uses gaps only (decided 2 Dec).
-5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. ✅ Rules confirmed 11 Dec. Next: recheck competition rules, then Week 3 patterns.
+5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. ✅ Rules confirmed 11 Dec. ✅ Competition rules rechecked (log Step 12). Next: Week 3 patterns.
 
 **Open decisions (ask Aabheer)**
 - ✅ Gap measure: test **both** `screen_gap` and `back_mid_gap` in Week 2; keep whichever separates breach from non-breach moments more clearly (decided 1 Dec). Result (11 Dec): `back_mid_gap` wins (log Step 11); ✅ confirmed with both rules (low > 4 m, medium > 11 m).

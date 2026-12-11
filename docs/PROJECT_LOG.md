@@ -316,3 +316,21 @@ Plain rates, `back_mid_gap`, all 20 matches:
 - Thresholds come from a coarse grid (whole metres) chosen on 14 matches; 4 m vs 5 m isn't a sharp line.
 - Low-block 4 m is tight: only about 17% of low-block central receptions come with the lines that close, so the rule asks for something teams rarely do.
 - The "effect" is a weighted within-band difference, so it doesn't equal the plain rate difference exactly.
+
+---
+
+## Step 12 — Rechecking the official competition rules (11 Dec)
+
+Read the official Analytics Cup 2.0 page (pysport.org/analytics-cup/editions/analytics-cup2: Dates, Competition, Rules, FAQ) in a browser; the plain fetch returned nothing because the site is built with JavaScript. The separate page pysport.org/analytics-cup/rules is for **edition 1.0** (individual only, Dec 2025 deadline, tracks and templates) and doesn't apply. Full summary now in `CLAUDE.md` → Competition facts.
+
+**What changed from the October notes:**
+- ⚠️ **Video is up to 3 minutes**, not 1. Must cover what, why, how, implications and open-source potential, voiced by Aabheer.
+- ⚠️ The repo **must contain a `LICENSE.md` file** (ours is called `LICENSE`).
+- ⚠️ **Signups are closed.** Only registered participants can submit. 🟡 Aabheer to confirm he registered (Europe region, Football).
+- The repo must **work out of the box**; failing to run = disqualification. Plan a clean-environment test before submitting.
+- README: ≤ 1,000 words, ≤ 2 figures/tables, own words, aligned with the video, with clean-environment run instructions. (Current README: 433 words, setup only.)
+- No tracks or templates in 2.0; submit at submissions.analytics-cup.org.
+
+**Confirmed:** deadline 18 Dec 2026; individual or pair; only SkillCorner data provided for the event (= github.com/SkillCorner/opendata, which we use); judging 20% each on relevance, methodology, originality, communication, open-source potential; Paris final 17 Feb 2027, in person, travel not reimbursed (€500 per finalist). The football theme is **"Defensive Positioning"**, naming team shape, spacing and compactness: our project fits it.
+
+**Not found:** any rule on AI-assisted code or writing.
