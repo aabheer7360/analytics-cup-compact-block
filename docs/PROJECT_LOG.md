@@ -305,7 +305,7 @@ Plain rates, `back_mid_gap`, all 20 matches:
 
 **What it means:**
 - ✅ The pattern is real by every check we have: positive in held-out matches, the range stays well above zero with match as the unit, it survives comparing within pitch-position bands, and it barely moves at 7 or 9 on camera.
-- ✅ **`back_mid_gap` is the better measure** by the agreed criterion (holds up better on held-out matches, both block types). It's also the familiar coaching phrase "distance between the lines". 🟡 To confirm with Aabheer.
+- ✅ **`back_mid_gap` is the better measure** by the agreed criterion (holds up better on held-out matches, both block types). It's also the familiar coaching phrase "distance between the lines". **Confirmed by Aabheer (11 Dec), together with both rules below.**
 - **Candidate rules:**
   - *Low block:* keep the back line and midfield line **within 4 m**. Past that, a central ball in your final third gets inside the block about **2 times in 3** instead of under half the time.
   - *Medium block:* past **11 m** between the lines, a central ball in midfield gets inside the block about **40%** of the time instead of about **27%**.

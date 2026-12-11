@@ -51,10 +51,10 @@ From October notes, **recheck against the official rules** before relying on the
    - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
 3. ✅ Open decisions settled (1 Dec, log Steps 6–7).
 4. ✅ Camera-filter bias tested (log Step 8): gaps barely affected, depth/area strongly biased. Rule uses gaps only (decided 2 Dec).
-5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. Next: confirm wording with Aabheer, then Week 3 patterns.
+5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. ✅ Rules confirmed 11 Dec. Next: recheck competition rules, then Week 3 patterns.
 
 **Open decisions (ask Aabheer)**
-- ✅ Gap measure: test **both** `screen_gap` and `back_mid_gap` in Week 2; keep whichever separates breach from non-breach moments more clearly (decided 1 Dec). Result (11 Dec): `back_mid_gap` wins (log Step 11); 🟡 Aabheer to confirm.
+- ✅ Gap measure: test **both** `screen_gap` and `back_mid_gap` in Week 2; keep whichever separates breach from non-breach moments more clearly (decided 1 Dec). Result (11 Dec): `back_mid_gap` wins (log Step 11); ✅ confirmed with both rules (low > 4 m, medium > 11 m).
 - ✅ **Breach definition** kept: player possession starting `inside_defensive_shape_start == True`, channel `center` / `half_space_left` / `half_space_right`, `middle_third` or `attacking_third`. SkillCorner's shape = convex hull of the whole defending team; checked against tracking it's always in front of the back line, never behind (log Step 7). Centre = |y| < 9.2 m, half-spaces to ±20.2 m, thirds = 35 m bands.
 - ✅ Camera filter: keep **8 of 10**; in Week 2 check results at 7 and 9 (decided 1 Dec).
 - ✅ Block moments: medium + low only (decided 1 Dec).
