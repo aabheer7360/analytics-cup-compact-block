@@ -248,3 +248,35 @@ Compact blocks were breached about half as often, but still about a quarter of t
 **Found while checking Part 7 🟡.** Perth in 1925299: after R. Warland (LB) was replaced by J. Anasmo (LW) at frame 51240, the code sees only 3 back-liners (3-3-4). Tracking shows the four deepest are Lebib, Mrčela, Risdon, then Carluccio (RW, median rank 4) and Pennington (LM, 5): it looks like a **back three with the wingers dropping in as wing-backs**, holding a 1–0 lead. The code's back three matches that, but by our own rule labelled wing-backs count as back line and here they're labelled wingers. ~1,200 well-observed moments (~1%). Also shows a blind spot in `check_back_line.py`: it flags non-back-liners only if they're among the 3 deepest, so a sub playing as the 4th or 5th defender isn't flagged. To ask Aabheer; no change made.
 
 **Questions put to Aabheer** (end of notebook): 4-2-4 or 4-4-2 with wingers high? Frame 49710, is Shour dropping in or Hingert stepping out? Do "typically tight/loose" look right?
+
+---
+
+## Step 10 — Week 2 begins: receptions, breaches and the gaps before them (11 Dec)
+
+⚠️ **Schedule:** started 11 Dec, a week before the deadline (18 Dec). Week 2 compressed into 2–3 days; Weeks 3–4 must shrink.
+
+**What we built.** `src/compact_block/breaches.py` + `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`.
+- A **reception** = a player possession that starts with a **pass reception** (`start_type = pass_reception`) by the attacking team during a medium/low-block phase. Recoveries, interceptions, throw-ins and other restarts are left out (🟡 to confirm with Aabheer).
+- A **breach** = the agreed definition (Step 7): starts inside the defending shape, centre or half-space, middle or attacking third.
+- **Gaps before:** for each reception, the defending team's average `screen_gap`, `back_mid_gap`, `back_max_gap`, `mid_max_gap` over the window **2 s to 1 s before** the reception (tracking frames −20 to −10), using only well-observed frames; at least 3 such frames needed, otherwise left blank.
+
+**Counts:** 9,230 receptions against a medium/low block; 1,693 breaches (18.3%). 5,103 (55%) have a well-observed block before. Breach rate among those: low block 20.3% (2,630 receptions), medium block 16.1% (2,473).
+
+**First look 1: all receptions (weak).** Breach rate by gap is mostly flat. Medium block ~15–16% until the screen gap passes 12 m (23.8%, n=151). Low block: `back_mid_gap` rises 14.8% → 22.7%; `screen_gap` rises to 24% at 6–7.5 m then dips. Reason: wide receptions can never be breaches, and where the ball is matters a lot.
+
+**First look 2: central receptions only (clear in the low block).** Only receptions in the centre/half-spaces in the middle or attacking third (2,402 with a well-observed block before). The question becomes "when they got the ball centrally, did they get it *inside* the block or in front of it?"
+
+| Low block (1,131 central receptions, 47.2% inside) | screen gap ≤ 3 m | 3–4.5 | 4.5–6 | 6–7.5 | > 7.5 m |
+|---|---|---|---|---|---|
+| Final third: % inside the block | 51% (184) | 57% (132) | 60% (137) | 74% (127) | 75% (101) |
+| Middle third | 6% (70) | 11% (61) | 21% (78) | 36% (105) | 35% (136) |
+
+`back_mid_gap` shows the same direction (final third 50% → 70%; middle third 3% → 39%).
+
+Medium block (1,271 central receptions, 31.2% inside): flat at 26–32% in the middle third until the screen gap passes 12 m (51%, n=71). `back_mid_gap`: 21–34%, then 44% past 12 m (n=177). Almost no medium-block receptions are in the final third (≤ 5 per bin).
+
+**Candidate rule (not yet tested):** *in a low block, past ~6 m between the back line and the players screening it, a central ball gets inside the block about 3 times in 4 instead of about half the time.*
+
+⚠️ **Not yet done, needed before believing it:** (1) hold out whole matches and check the pattern on them; (2) uncertainty with match as the unit (receptions in the same match and spell aren't independent); (3) check it isn't just *where* the ball is within the third (e.g. closer to goal → bigger gap and easier entry); (4) the 7 / 9 camera cut-off check; (5) choose between `screen_gap` and `back_mid_gap`.
+
+🟡 **For Aabheer:** is "central receptions only" the right comparison? Is "pass receptions only" right?
