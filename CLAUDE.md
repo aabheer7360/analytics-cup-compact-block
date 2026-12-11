@@ -33,11 +33,11 @@ From October notes, **recheck against the official rules** before relying on the
 | Week | Stage | Status |
 |---|---|---|
 | 1 (to 26 Nov) | Measure the block frame by frame from tracking | **Done** (code, checks, notebook 01 all 7 parts). Running ~1 week late |
-| 2 (27 Nov – 3 Dec) | Spacing rule: block shape 1–2 s before breaches vs non-breach moments; find thresholds; test on held-out matches | Next |
-| 3 (4 – 10 Dec) | Name the patterns that break compact blocks (midfielder steps out, winger doesn't tuck in, back line drops); count per team | – |
-| 4 (11 – 18 Dec) | Coach report generator (one page per team, plain English, clip timestamps); README; video script | – |
+| 2 (now 11–12 Dec) | Spacing rule: gaps 1–2 s before central receptions, inside vs in front of the block; threshold; held-out test | **In progress** (log Step 10) |
+| 3 (13–14 Dec) | **1–2** named patterns that break compact blocks, counted per team (cut, decided 11 Dec) | – |
+| 4 (15–18 Dec) | Coach report (one page per team, clip timestamps); README; video script | – |
 
-## Where things stand (3 Dec 2026)
+## Where things stand (11 Dec 2026)
 
 **Done**
 - Topic chosen (Idea A) after testing it against "dangerous runs left unused" (Idea B, dropped: SkillCorner already publishes those counts). Tests in `exploration/`.
@@ -51,10 +51,10 @@ From October notes, **recheck against the official rules** before relying on the
    - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
 3. ✅ Open decisions settled (1 Dec, log Steps 6–7).
 4. ✅ Camera-filter bias tested (log Step 8): gaps barely affected, depth/area strongly biased. Rule uses gaps only (decided 2 Dec).
-5. Start Week 2.
+5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. Next: confirm wording with Aabheer, then Week 3 patterns.
 
 **Open decisions (ask Aabheer)**
-- ✅ Gap measure: test **both** `screen_gap` and `back_mid_gap` in Week 2; keep whichever separates breach from non-breach moments more clearly (decided 1 Dec).
+- ✅ Gap measure: test **both** `screen_gap` and `back_mid_gap` in Week 2; keep whichever separates breach from non-breach moments more clearly (decided 1 Dec). Result (11 Dec): `back_mid_gap` wins (log Step 11); 🟡 Aabheer to confirm.
 - ✅ **Breach definition** kept: player possession starting `inside_defensive_shape_start == True`, channel `center` / `half_space_left` / `half_space_right`, `middle_third` or `attacking_third`. SkillCorner's shape = convex hull of the whole defending team; checked against tracking it's always in front of the back line, never behind (log Step 7). Centre = |y| < 9.2 m, half-spaces to ±20.2 m, thirds = 35 m bands.
 - ✅ Camera filter: keep **8 of 10**; in Week 2 check results at 7 and 9 (decided 1 Dec).
 - ✅ Block moments: medium + low only (decided 1 Dec).

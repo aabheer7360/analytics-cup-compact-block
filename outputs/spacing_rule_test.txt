@@ -1,0 +1,40 @@
+held-out matches: ['1874553', '1927964', '1953632', '1996435', '2006229', '2007448']
+
+=================== low_block: 1,131 central receptions, 47.2% inside ===
+
+-- screen_gap: threshold chosen on training matches = 4 m
+   training (14 matches): effect +21.3%; 37% (n=243) at or below → 53% (n=496) above
+   HELD-OUT (6 matches): effect +13.9%; 44% (n=136) at or below → 48% (n=256) above
+   all matches, middle_third: 7% (n=107) at or below → 31% (n=343) above
+   all matches, attacking_third: 53% (n=272) at or below → 68% (n=409) above
+   all 20 matches: effect +18.7%, 95% range +12.9% to +24.3% (matches resampled)
+   camera cut-off 7 of 10: effect +16.8% (1331 receptions)
+   camera cut-off 9 of 10: effect +18.1% (826 receptions)
+
+-- back_mid_gap: threshold chosen on training matches = 4 m
+   training (14 matches): effect +24.2%; 30% (n=128) at or below → 51% (n=611) above
+   HELD-OUT (6 matches): effect +25.8%; 31% (n=62) at or below → 49% (n=330) above
+   all matches, middle_third: 2% (n=63) at or below → 29% (n=387) above
+   all matches, attacking_third: 45% (n=127) at or below → 66% (n=554) above
+   all 20 matches: effect +24.3%, 95% range +16.5% to +31.5% (matches resampled)
+   camera cut-off 7 of 10: effect +22.8% (1331 receptions)
+   camera cut-off 9 of 10: effect +23.3% (826 receptions)
+
+=================== medium_block: 1,271 central receptions, 31.2% inside ===
+
+-- screen_gap: threshold chosen on training matches = 10 m
+   training (14 matches): effect +16.7%; 28% (n=543) at or below → 41% (n=132) above
+   HELD-OUT (6 matches): effect +10.5%; 31% (n=443) at or below → 35% (n=153) above
+   all matches, middle_third: 29% (n=975) at or below → 36% (n=280) above
+   all 20 matches: effect +13.7%, 95% range +8.2% to +21.0% (matches resampled)
+   camera cut-off 7 of 10: effect +13.8% (1626 receptions)
+   camera cut-off 9 of 10: effect +11.1% (955 receptions)
+
+-- back_mid_gap: threshold chosen on training matches = 11 m
+   training (14 matches): effect +19.1%; 27% (n=522) at or below → 45% (n=153) above
+   HELD-OUT (6 matches): effect +15.9%; 29% (n=433) at or below → 38% (n=163) above
+   all matches, middle_third: 27% (n=945) at or below → 40% (n=310) above
+   all 20 matches: effect +17.6%, 95% range +13.4% to +23.2% (matches resampled)
+   camera cut-off 7 of 10: effect +17.3% (1626 receptions)
+   camera cut-off 9 of 10: effect +15.5% (955 receptions)
+

@@ -279,4 +279,40 @@ Medium block (1,271 central receptions, 31.2% inside): flat at 26–32% in the m
 
 ⚠️ **Not yet done, needed before believing it:** (1) hold out whole matches and check the pattern on them; (2) uncertainty with match as the unit (receptions in the same match and spell aren't independent); (3) check it isn't just *where* the ball is within the third (e.g. closer to goal → bigger gap and easier entry); (4) the 7 / 9 camera cut-off check; (5) choose between `screen_gap` and `back_mid_gap`.
 
-🟡 **For Aabheer:** is "central receptions only" the right comparison? Is "pass receptions only" right?
+✅ **Decided (Aabheer, 11 Dec):** the rule uses **central receptions only**; receptions are **pass receptions only**; Week 3 is cut to **1–2 named patterns**, counted per team.
+
+---
+
+## Step 11 — Testing the spacing rule (11 Dec)
+
+**How (`scripts/test_spacing_rule.py`, output saved in `outputs/spacing_rule_test.txt`).** Central receptions only, low and medium blocks separately, for both gaps. For a threshold T, the **effect** = share received inside the block when the gap 1–2 s before was above T, minus the share when it was at or below T, **compared within 5 m bands of pitch position** (weighted average across bands), so "closer to goal" can't explain it.
+1. **Held-out matches:** T chosen on 14 matches (the T with the biggest effect, each side holding at least 15% of receptions; candidates 3–8 m for low blocks, 8–14 m for medium), then checked on 6 matches not used to choose it (1874553, 1927964, 1953632, 1996435, 2006229, 2007448; random, seed 0).
+2. **Uncertainty:** whole matches resampled 2,000 times; 95% range.
+3. **Camera cut-off:** gaps rebuilt with 7 and 9 of 10 on camera (`gaps_before(min_detected=…)`, a new optional setting; default still 8).
+
+**Results:**
+
+| | T | Effect, training | **Effect, held-out** | 95% range, all 20 | Cut-off 7 / 9 |
+|---|---|---|---|---|---|
+| Low block, `back_mid_gap` | 4 m | +24.2% | **+25.8%** | +16.5% to +31.5% | +22.8% / +23.3% |
+| Low block, `screen_gap` | 4 m | +21.3% | +13.9% | +12.9% to +24.3% | +16.8% / +18.1% |
+| Medium block, `back_mid_gap` | 11 m | +19.1% | **+15.9%** | +13.4% to +23.2% | +17.3% / +15.5% |
+| Medium block, `screen_gap` | 10 m | +16.7% | +10.5% | +8.2% to +21.0% | +13.8% / +11.1% |
+
+Plain rates, `back_mid_gap`, all 20 matches:
+- **Low block, 4 m:** final third 45% (n=127) → **66%** (n=554); middle third 2% (n=63) → 29% (n=387). Held-out matches: 31% → 49%.
+- **Medium block, 11 m:** middle third 27% (n=945) → **40%** (n=310). Held-out: 29% → 38%.
+
+**What it means:**
+- ✅ The pattern is real by every check we have: positive in held-out matches, the range stays well above zero with match as the unit, it survives comparing within pitch-position bands, and it barely moves at 7 or 9 on camera.
+- ✅ **`back_mid_gap` is the better measure** by the agreed criterion (holds up better on held-out matches, both block types). It's also the familiar coaching phrase "distance between the lines". 🟡 To confirm with Aabheer.
+- **Candidate rules:**
+  - *Low block:* keep the back line and midfield line **within 4 m**. Past that, a central ball in your final third gets inside the block about **2 times in 3** instead of under half the time.
+  - *Medium block:* past **11 m** between the lines, a central ball in midfield gets inside the block about **40%** of the time instead of about **27%**.
+
+⚠️ **Limits:**
+- Observational. A bigger gap may partly be *caused* by the attack (e.g. a forward pinning the back line) rather than being the defence's choice. "Associated with", not "causes".
+- Only 6 held-out matches, and the same teams appear in training and held-out matches: it's tested on new games, not new teams.
+- Thresholds come from a coarse grid (whole metres) chosen on 14 matches; 4 m vs 5 m isn't a sharp line.
+- Low-block 4 m is tight: only about 17% of low-block central receptions come with the lines that close, so the rule asks for something teams rarely do.
+- The "effect" is a weighted within-band difference, so it doesn't equal the plain rate difference exactly.

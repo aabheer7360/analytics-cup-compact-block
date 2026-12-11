@@ -39,13 +39,14 @@ def receptions(match_id: str) -> pd.DataFrame:
 
 
 def gaps_before(rec: pd.DataFrame, frames: pd.DataFrame, window: tuple[int, int] = WINDOW,
-                min_frames: int = MIN_FRAMES_IN_WINDOW) -> pd.DataFrame:
+                min_frames: int = MIN_FRAMES_IN_WINDOW,
+                min_detected: int = MIN_DETECTED_DEFENDERS) -> pd.DataFrame:
     """Add the defending team's average gaps in the window before each reception.
 
-    Only well-observed frames (>= MIN_DETECTED_DEFENDERS on camera) of the same match and the
+    Only well-observed frames (>= min_detected defenders on camera) of the same match and the
     same defending team count. Receptions with fewer than `min_frames` such frames get NaN.
     """
-    f = frames[frames.n_detected >= MIN_DETECTED_DEFENDERS]
+    f = frames[frames.n_detected >= min_detected]
     out = []
     for m, rm in rec.groupby("match_id"):
         fm = f[f.match_id == m]
