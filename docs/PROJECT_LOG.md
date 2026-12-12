@@ -325,8 +325,8 @@ Read the official Analytics Cup 2.0 page (pysport.org/analytics-cup/editions/ana
 
 **What changed from the October notes:**
 - ⚠️ **Video is up to 3 minutes**, not 1. Must cover what, why, how, implications and open-source potential, voiced by Aabheer.
-- ⚠️ The repo **must contain a `LICENSE.md` file** (ours is called `LICENSE`).
-- ⚠️ **Signups are closed.** Only registered participants can submit. 🟡 Aabheer to confirm he registered (Europe region, Football).
+- ⚠️ The repo **must contain a `LICENSE.md` file**. ✅ `LICENSE` renamed to `LICENSE.md` (text unchanged), 12 Dec.
+- ⚠️ **Signups are closed.** Only registered participants can submit. ✅ Aabheer confirmed he is registered (Europe, Football), 12 Dec.
 - The repo must **work out of the box**; failing to run = disqualification. Plan a clean-environment test before submitting.
 - README: ≤ 1,000 words, ≤ 2 figures/tables, own words, aligned with the video, with clean-environment run instructions. (Current README: 433 words, setup only.)
 - No tracks or templates in 2.0; submit at submissions.analytics-cup.org.

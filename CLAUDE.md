@@ -46,7 +46,7 @@ Read this first, then `docs/PROJECT_LOG.md` (full step-by-step history) and `doc
 | 3 (13–14 Dec) | **1–2** named patterns that break compact blocks, counted per team (cut, decided 11 Dec) | – |
 | 4 (15–18 Dec) | Coach report (one page per team, clip timestamps); README; video script | – |
 
-## Where things stand (11 Dec 2026)
+## Where things stand (12 Dec 2026)
 
 **Done**
 - Topic chosen (Idea A) after testing it against "dangerous runs left unused" (Idea B, dropped: SkillCorner already publishes those counts). Tests in `exploration/`.
@@ -60,7 +60,7 @@ Read this first, then `docs/PROJECT_LOG.md` (full step-by-step history) and `doc
    - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
 3. ✅ Open decisions settled (1 Dec, log Steps 6–7).
 4. ✅ Camera-filter bias tested (log Step 8): gaps barely affected, depth/area strongly biased. Rule uses gaps only (decided 2 Dec).
-5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. ✅ Rules confirmed 11 Dec. ✅ Competition rules rechecked (log Step 12). Next: Week 3 patterns.
+5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. ✅ Rules confirmed 11 Dec. ✅ Competition rules rechecked (log Step 12). Next: Week 3 patterns (decided 12 Dec: **back line drops off** and **midfield steps out**). Aabheer confirmed he is registered (Europe, Football). `LICENSE` renamed to `LICENSE.md` (rule).
 
 **Open decisions (ask Aabheer)**
 - ✅ Gap measure: test **both** `screen_gap` and `back_mid_gap` in Week 2; keep whichever separates breach from non-breach moments more clearly (decided 1 Dec). Result (11 Dec): `back_mid_gap` wins (log Step 11); ✅ confirmed with both rules (low > 4 m, medium > 11 m).
