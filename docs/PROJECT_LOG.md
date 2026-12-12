@@ -435,3 +435,31 @@ The README must be in Aabheer's own words, so I wrote a plan rather than the tex
 In the Western Sydney match, every tight Auckland low-block moment was inside the box, so the tight example comes from another Auckland match.
 
 🟡 For Aabheer: which two figures to use; whether to add a one-command `scripts/run_all.py`.
+
+---
+
+## Step 16 — One command, tested from a fresh clone (12 Dec)
+
+**Added** `scripts/run_all.py`. It runs these in order: download → block frames → receptions → rule test → coach reports → README figures. Aabheer agreed to add it and test it.
+
+**Test (12 Dec):**
+- Cloned the repo (commit 157e4ee) into an empty scratch folder.
+- Made a brand-new Python 3.13 environment and ran `pip install -r requirements.txt`. That gave pandas 3.1.2, numpy 2.5.5, matplotlib 3.11.2, mplsoccer 1.8.1, pyarrow 26.0.1 and scipy 1.18.1.
+- Ran `python scripts/run_all.py`, with no `PYTHONUTF8` or other settings.
+
+**Result: ✅ exit code 0, about 21 minutes in total.**
+
+| Step | Time |
+|---|---|
+| Download | 6 min |
+| Block frames | 9 min |
+| Receptions | 11 s |
+| Rule test | 5 min |
+| Reports | 20 s |
+| Figures | 15 s |
+
+`block_frames.parquet` (193,663 rows) and `receptions.parquet` (9,230 rows) came out **identical** to ours. The rule-test output matches the committed `outputs/spacing_rule_test.txt` apart from one blank line. Every committed report page and figure was regenerated **byte for byte** (git showed no changes).
+
+⚠️ Still to do before submitting:
+- Repeat this test on the final commit.
+- `download_data.py` takes SkillCorner's current `master`, not a fixed commit. Each tracking file is checked against its hash, but if SkillCorner changes the repo, the results could change. This is low risk before 18 Dec.
