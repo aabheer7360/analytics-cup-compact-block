@@ -370,3 +370,46 @@ When the gap *was* pulled open, it grew by a median 2.9 m in 2 s, almost all fro
 ✅ **Decided (Aabheer, 12 Dec):**
 - The per-team report **leads with "set too wide"**: per team, the share of block time above the rule, and how often central balls got inside then. The two patterns appear as **league-wide examples with clip timestamps**, not per-team counts.
 - The low-block rule gets a **"next best" banding** (inside-the-block rate at ≤ 4 m, 4–6 m, 6–8 m, > 8 m), so coaches see every metre counts, not one hard line.
+
+---
+
+## Step 14 — Week 4: the coach report, and a fix to the patterns (12 Dec)
+
+**What was built.** `src/compact_block/report.py` (numbers) and `scripts/build_team_reports.py` (pages) write:
+- `reports/<team>.md`: one page per team (13 teams), each with a figure in `reports/figures/`.
+- `reports/README.md`: an index table.
+- `reports/patterns.md`: league-wide examples of the two patterns.
+
+Each team page is laid out as agreed (Step 13). Aabheer approved the layout on the Auckland FC draft (12 Dec):
+1. **The rule**: low block within 4 m, medium block within 11 m.
+2. **What breaking it costs**, from the league data: final third, low block 45% → 66% received inside; middle third, medium block 27% → 40%. Then the low-block bands for "every metre counts" (final third): 45% → 60% → 62% → 72% across ≤ 4, 4–6, 6–8 and > 8 m.
+3. **How often the team broke it**: minutes in each block, % of time over the rule, typical gap, central balls faced, and % received inside, each against the league. The figure shows the low-block bands and the medium-block share over 11 m.
+4. **Moments to watch**: up to 6 central balls received inside the block while the gap was over the rule.
+   - Shots first, then the widest gaps.
+   - One reception per move (receptions within 15 s of each other in the same match count as one).
+   - At most 2 per match.
+   - Each row gives the match clock and half, so a coach can find it in their own footage.
+
+League: low blocks spend 81% of their time over 4 m (team range 63–94%). Medium blocks spend 31% over 11 m (range 15–42%).
+
+**⚠️ Problem found: players re-labelled between lines.** One pattern example showed the "back line dropped 12.4 m in 2 s". In the tracking, the whole team was sprinting back (about 6 m/s). Partway through, the depth split moved players from the front line into midfield (1, then 2, then 5 midfielders), so the gap jumped from 1.5 m to 13 m **in one frame** without anyone opening it. This is the "always three lines" limitation biting.
+
+Checking all cases:
+- The line counts changed during the 3 s in **79%** of "drops off" cases and **85%** of "steps out" cases, against 46% of "already open" cases.
+- Overall, half of the cases (49%) had steady lines.
+
+**✅ Fix (agreed with Aabheer, 12 Dec):** `patterns.steady_lines()` checks that the back and midfield lines kept the same number of players over the window.
+- **Patterns:** cases where the count changed between 4 s and 1 s before are labelled `lines re-labelled` and left out.
+- **Clips:** must have steady lines in the rule's window (2 s to 1 s before).
+
+**Result with steady lines only (482 cases):** "already open" is **96%** in low blocks and **91%** in medium blocks. Back line drops off: 9 and 2 cases. Midfield steps out: 6 and 6 cases. This makes the Step 13 message stronger: the gap is set too wide, not torn open. The pattern page now shows 5 and 4 examples. Every team still has 2–6 clips.
+
+**Spot check:** Auckland vs Western Sydney, 82:49, Kraev (1986691, frame 50487). A steady 4-4-2 with the gap at about 12 m for the full 2 s before. The ball is received at x = 19 m, between the midfield line (14.6 m) and the back line (26.7 m), and leads to a shot. This looks right.
+
+⚠️ The same relabelling can also add noise to the **rule's** gap measure. We did not change the rule: it was tested on held-out matches and held (Step 11). Worth one sentence in the README as a limitation.
+
+⚠️ Team pages use small samples (1–7 matches, different opponents). Each page says to read the team columns as a guide and the league columns as the evidence.
+
+ℹ️ The reports show player names and match clocks taken from the data's event files. These are derived outputs, not the data, so they are committed. (`outputs/back_line_check.csv` stays uncommitted as before.)
+
+🟡 For Aabheer: watch 2–3 of the clips in real footage and confirm they show what the page claims. Footage can't be part of the submission (data rule), but it's fine for checking.

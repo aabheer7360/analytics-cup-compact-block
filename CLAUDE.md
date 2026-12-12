@@ -44,7 +44,7 @@ Read this first, then `docs/PROJECT_LOG.md` (full step-by-step history) and `doc
 | 1 (to 26 Nov) | Measure the block frame by frame from tracking | **Done** (code, checks, notebook 01 all 7 parts). Running ~1 week late |
 | 2 (11 Dec) | Spacing rule: `back_mid_gap` > 4 m low / > 11 m medium (log Steps 10–11) | **Done** |
 | 3 (12 Dec) | Back line drops off / midfield steps out (`patterns.py`, log Step 13): rare; gaps mostly **already open**. Report leads with "set too wide" | **Done** |
-| 4 (15–18 Dec) | Coach report (one page per team, clip timestamps); README; video script | – |
+| 4 (12–18 Dec) | Coach report **done** (`reports/`, log Step 14); README; video script | In progress |
 
 ## Where things stand (12 Dec 2026)
 
@@ -60,7 +60,7 @@ Read this first, then `docs/PROJECT_LOG.md` (full step-by-step history) and `doc
    - ✅ Back line checked against tracking (`scripts/check_back_line.py`); one correction (Payne, 1899585) in `src/compact_block/back_line_corrections.csv`.
 3. ✅ Open decisions settled (1 Dec, log Steps 6–7).
 4. ✅ Camera-filter bias tested (log Step 8): gaps barely affected, depth/area strongly biased. Rule uses gaps only (decided 2 Dec).
-5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. ✅ Rules confirmed 11 Dec. ✅ Competition rules rechecked (log Step 12). ✅ Week 3 done (log Step 13): patterns rare, gaps mostly already open. Report decisions (12 Dec): per team lead with % of block time above the rule + inside rate then; patterns as league-wide clip examples; low block shown in bands (≤4, 4–6, 6–8, >8 m). **Next: Week 4 coach report, README, video script.** Aabheer confirmed he is registered (Europe, Football). `LICENSE` renamed to `LICENSE.md` (rule).
+5. **Week 2 in progress** (log Step 10): `breaches.py`, `scripts/build_receptions.py` → `outputs/cache/receptions.parquet`. Rule uses central receptions only, pass receptions only (decided 11 Dec). ✅ Tested (log Step 11, `scripts/test_spacing_rule.py`): `back_mid_gap` holds up best. Low block > 4 m: central final-third balls inside 45% → 66%; medium block > 11 m: 27% → 40% (middle third). Held-out +26% / +16%. ✅ Rules confirmed 11 Dec. ✅ Competition rules rechecked (log Step 12). ✅ Week 3 done (log Step 13): patterns rare, gaps mostly already open. Report decisions (12 Dec): per team lead with % of block time above the rule + inside rate then; patterns as league-wide clip examples; low block shown in bands (≤4, 4–6, 6–8, >8 m). ✅ Coach report built (log Step 14): `scripts/build_team_reports.py` → `reports/`. Patterns now need steady lines (relabelling artefact found; already open 96% low / 91% medium). **Next: README (Aabheer's words, ≤1,000 words, ≤2 figures), video script (≤3 min), clean-environment test.** Aabheer confirmed he is registered (Europe, Football). `LICENSE` renamed to `LICENSE.md` (rule).
 
 **Open decisions (ask Aabheer)**
 - ✅ Gap measure: test **both** `screen_gap` and `back_mid_gap` in Week 2; keep whichever separates breach from non-breach moments more clearly (decided 1 Dec). Result (11 Dec): `back_mid_gap` wins (log Step 11); ✅ confirmed with both rules (low > 4 m, medium > 11 m).
