@@ -334,3 +334,37 @@ Read the official Analytics Cup 2.0 page (pysport.org/analytics-cup/editions/ana
 **Confirmed:** deadline 18 Dec 2026; individual or pair; only SkillCorner data provided for the event (= github.com/SkillCorner/opendata, which we use); judging 20% each on relevance, methodology, originality, communication, open-source potential; Paris final 17 Feb 2027, in person, travel not reimbursed (€500 per finalist). The football theme is **"Defensive Positioning"**, naming team shape, spacing and compactness: our project fits it.
 
 **Not found:** any rule on AI-assisted code or writing.
+
+---
+
+## Step 13 — Week 3: who opened the gap? (12 Dec)
+
+**Decided (Aabheer, 12 Dec):** two named patterns, **back line drops off** and **midfield steps out**. Also: Aabheer is registered; `LICENSE` renamed `LICENSE.md`.
+
+**How (`src/compact_block/patterns.py`).** Take the central receptions where the gap between the lines broke the rule (`back_mid_gap` > 4 m low block / > 11 m medium block, 1–2 s before). Compare the lines' average depth **3–4 s before** with **1–2 s before**. If the gap grew by at least **2 m**, the pattern is whichever line moved more: the back line towards its own goal (*drops off*) or the midfield line forward (*steps out*). Otherwise **already open**. If the earlier window isn't well observed: *unknown*. (The gap's growth equals back-line movement plus midfield movement exactly, which was checked.) `gaps_before()` gained optional `cols`/`suffix` settings and now matches results to receptions by index; rebuilding `receptions.parquet` gave an identical table, so earlier results were unaffected.
+
+**Result: gaps are mostly *left* open, not *pulled* open.** 1,257 central receptions broke the rule:
+
+| | Already open | Back line drops off | Midfield steps out | Unknown |
+|---|---|---|---|---|
+| Low block (941) | 670 (71%) | 40 (4%) | 46 (5%) | 185 (20%) |
+| Medium block (316) | 174 (55%) | 13 (4%) | 36 (11%) | 93 (29%) |
+
+When the gap *was* pulled open, it grew by a median 2.9 m in 2 s, almost all from one line moving (back line −4.0 m deeper, or midfield 3.9 m forward). Per defending team the two patterns number only **0–11 cases**, too few to compare teams.
+
+**Sensitivity (share among known cases):**
+
+| Settings | Low block: open / drops / steps | Medium block: open / drops / steps |
+|---|---|---|
+| 3–4 s before, grew ≥ 2 m (default) | 89% / 5% / 6% | 78% / 6% / 16% |
+| 3–4 s, ≥ 1 m | 74% / 11% / 15% | 60% / 16% / 24% |
+| 5–6 s, ≥ 2 m | 83% / 8% / 9% | 61% / 18% / 20% |
+| 5–6 s, ≥ 1 m | 69% / 15% / 15% | 47% / 21% / 31% |
+
+**Why:** low blocks spend **81%** of their well-observed time with the lines more than 4 m apart (medium blocks: 31% above 11 m). The low-block rule is rarely met to begin with, so there's seldom anything to "pull open". The two patterns matter more in medium blocks.
+
+**Coaching message emerging:** *the gap between the lines is usually set too wide from the start, not torn open in the moment.* The fix is the starting distance, which can be trained.
+
+⚠️ Earlier-window coverage: 20–29% of cases can't be classified (block not well observed 3–4 s before). The 2 m and 3–4 s settings are judgement calls; results are in the same direction under all four tried.
+
+🟡 For Aabheer: how to use the patterns in the per-team report, given per-team counts are tiny.

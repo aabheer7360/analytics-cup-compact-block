@@ -40,26 +40,30 @@ def receptions(match_id: str) -> pd.DataFrame:
 
 def gaps_before(rec: pd.DataFrame, frames: pd.DataFrame, window: tuple[int, int] = WINDOW,
                 min_frames: int = MIN_FRAMES_IN_WINDOW,
-                min_detected: int = MIN_DETECTED_DEFENDERS) -> pd.DataFrame:
+                min_detected: int = MIN_DETECTED_DEFENDERS, cols: list[str] = GAPS,
+                suffix: str = "") -> pd.DataFrame:
     """Add the defending team's average gaps in the window before each reception.
 
     Only well-observed frames (>= min_detected defenders on camera) of the same match and the
     same defending team count. Receptions with fewer than `min_frames` such frames get NaN.
+    `cols` picks which frame-table columns to average; `suffix` is added to the new column names.
     """
     f = frames[frames.n_detected >= min_detected]
-    out = []
+    out, idx = [], []
     for m, rm in rec.groupby("match_id"):
         fm = f[f.match_id == m]
         by_team = {t: g.sort_values("frame") for t, g in fm.groupby("attacking_team_id")}
-        for r in rm.itertuples():
+        for i, r in zip(rm.index, rm.itertuples()):
             g = by_team.get(r.team_id)
-            row = {"n_frames_before": 0, **{c: np.nan for c in GAPS}}
+            row = {"n_frames_before": 0, **{c: np.nan for c in cols}}
             if g is not None:
                 lo, hi = r.frame_start + window[0], r.frame_start + window[1]
                 fr = g.frame.to_numpy()
                 w = g.iloc[np.searchsorted(fr, lo):np.searchsorted(fr, hi, side="right")]
                 row["n_frames_before"] = len(w)
                 if len(w) >= min_frames:
-                    row.update(w[GAPS].mean().to_dict())
+                    row.update(w[cols].mean().to_dict())
             out.append(row)
-    return pd.concat([rec.reset_index(drop=True), pd.DataFrame(out)], axis=1)
+            idx.append(i)
+    new = pd.DataFrame(out, index=idx).reindex(rec.index).add_suffix(suffix)
+    return pd.concat([rec, new], axis=1)
