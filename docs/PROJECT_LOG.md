@@ -367,4 +367,6 @@ When the gap *was* pulled open, it grew by a median 2.9 m in 2 s, almost all fro
 
 ⚠️ Earlier-window coverage: 20–29% of cases can't be classified (block not well observed 3–4 s before). The 2 m and 3–4 s settings are judgement calls; results are in the same direction under all four tried.
 
-🟡 For Aabheer: how to use the patterns in the per-team report, given per-team counts are tiny.
+✅ **Decided (Aabheer, 12 Dec):**
+- The per-team report **leads with "set too wide"**: per team, the share of block time above the rule, and how often central balls got inside then. The two patterns appear as **league-wide examples with clip timestamps**, not per-team counts.
+- The low-block rule gets a **"next best" banding** (inside-the-block rate at ≤ 4 m, 4–6 m, 6–8 m, > 8 m), so coaches see every metre counts, not one hard line.
