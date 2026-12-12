@@ -413,3 +413,25 @@ Checking all cases:
 ℹ️ The reports show player names and match clocks taken from the data's event files. These are derived outputs, not the data, so they are committed. (`outputs/back_line_check.csv` stays uncommitted as before.)
 
 🟡 For Aabheer: watch 2–3 of the clips in real footage and confirm they show what the page claims. Footage can't be part of the submission (data rule), but it's fine for checking.
+
+---
+
+## Step 15 — README plan and candidate figures (12 Dec)
+
+The README must be in Aabheer's own words, so I wrote a plan rather than the text: `docs/README_PLAN.md`. It covers the structure, a word budget of about 950, every number with its source step, the limitations, and a ready-to-use "Run it" block.
+
+⚠️ **Rule detail:** the limit is 2 figures **or tables in total**, so markdown tables count. The current README's folder and measures tables must go in the final version.
+
+**Candidate figures** (`scripts/make_readme_figures.py` → `outputs/figures/`):
+1. `readme_rule.png`: inside-the-block rate by gap band (low block, final third) and before/after 11 m (medium block, middle third), with n under each bar.
+2. `readme_pitch.png`: Auckland FC tight (2.9 m, vs CC Mariners, 2007721 frame 21763) next to too wide (11.9 m, away at Western Sydney, 1986691 frame 50467, 2 s before Kraev's reception that led to a shot).
+
+**Choosing the tight example.** The first pick, the tightest frame, had a 0.2 m gap with everyone packed in the box: a scramble, not a set block. The rule for picking was changed to:
+- gap 2.5–4 m;
+- back four outside the box;
+- ball centrally in front;
+- at least 9 of 10 defenders on camera.
+
+In the Western Sydney match, every tight Auckland low-block moment was inside the box, so the tight example comes from another Auckland match.
+
+🟡 For Aabheer: which two figures to use; whether to add a one-command `scripts/run_all.py`.
