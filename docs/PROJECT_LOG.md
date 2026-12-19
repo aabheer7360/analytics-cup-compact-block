@@ -463,3 +463,17 @@ In the Western Sydney match, every tight Auckland low-block moment was inside th
 ⚠️ Still to do before submitting:
 - Repeat this test on the final commit.
 - `download_data.py` takes SkillCorner's current `master`, not a fixed commit. Each tracking file is checked against its hash, but if SkillCorner changes the repo, the results could change. This is low risk before 18 Dec.
+
+---
+
+## Step 17 — Final README and submission day (19 Dec)
+
+**Deadline:** the submission page (pretalx.pysport.org/analytics-cup-2/cfp) closes at 08:01 UTC on 19 Dec (13:31 India time), later than the "18 December" on the rules page.
+
+**README:** Aabheer supplied the text for all seven sections; the run instructions were prepared separately. Figures: the rule chart and the pitch pair, no tables. Four wording changes for accuracy:
+- "almost never one player stepping out" → "rarely one line moving": we measured lines, not single players.
+- "6 matches I hadn't looked at" → "hadn't used to pick them": our first look at the receptions (Step 10) covered all 20 matches.
+- "what that cost them compared with the league" → "how often central balls got inside their block compared with the league": this is what the pages show.
+- "works on any SkillCorner match" → "is built for any SkillCorner match in the same format", since it has only been run on these 20. Two scripts, not one, redo the limits and the pages.
+
+**Fresh-copy test repeated:** commit 362f3a2 cloned from GitHub, new Python environment, `run_all.py` finished without errors, and committed reports and figures were unchanged. Only documentation has changed since.
